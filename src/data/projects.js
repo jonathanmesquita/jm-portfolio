@@ -36,6 +36,25 @@ export const projects = [
     media: { poster: "arriba", video: "arriba", billboard: "arriba-billboard" }
   },
   {
+    slug: "mfj-erp",
+    title: "MFJ Marmitaria ERP",
+    category: "Client work · ERP",
+    year: "2026",
+    status: "live",
+    genres: ["web", "tool", "data"],
+    description:
+      "Operations system for a small home-style meal-prep kitchen: a public digital menu with online ordering, and a private ERP for the order flow, recipes and inventory, finance and labels. In daily use by the team; the code is private and the media uses fictitious data.",
+    highlights: [
+      "Order flow from Received to Delivered, with time-in-stage alerts and a prefilled WhatsApp update for the customer",
+      "Recipe costing with automatic stock deduction, lot expiry and a single shopping list",
+      "Role-based access per team member, enforced by the API, and automatic daily backups",
+      "One Cloudflare Worker serves site and API; data in D1, files in R2"
+    ],
+    stack: ["React", "TypeScript", "Cloudflare Workers", "D1 / SQLite", "Playwright"],
+    links: { live: "https://mfj.jm.dev.br", code: null },
+    media: { poster: "mfj-erp", video: "mfj-erp" }
+  },
+  {
     slug: "arriba-jump",
     title: "Arriba Jump",
     category: "Browser game",
@@ -218,7 +237,7 @@ export const catalogRows = [
     id: "top",
     title: "Top picks",
     ranked: true,
-    items: ["arriba", "focus-jm", "cnab-400", "sql-playground"]
+    items: ["arriba", "mfj-erp", "focus-jm", "cnab-400"]
   },
   {
     id: "arriba-tools",

@@ -84,6 +84,83 @@ export const caseStudies = {
     }
   },
 
+  "mfj-erp": {
+    en: {
+      summary:
+        "A small meal-prep kitchen was running on WhatsApp threads, notebooks and loose spreadsheets. MFJ ERP puts the day on one screen: what to cook, what to deliver and what is still to be paid, plus a menu customers can order from.",
+      problem: [
+        "MFJ cooks home-style meals for a residential complex and its neighbourhood. Orders arrived as chat messages, the monthly menu was rebuilt by hand, and nobody could say at a glance how many portions to cook, what to buy or who had already paid.",
+        "The constraints were real ones: a team with little time and different roles, customer data covered by Brazil's LGPD, and a budget close to zero for hosting."
+      ],
+      decisions: [
+        {
+          title: "One Worker, no server to maintain",
+          body: "A single Cloudflare Worker serves the public menu, the management area and the API. Data lives in D1 (SQLite) and files in a private R2 bucket, so there is no machine to patch and the hosting cost stays near zero."
+        },
+        {
+          title: "Business rules as pure functions",
+          body: "Recipe costing, stock deduction, lot expiry, cash flow, time per order stage and the monthly report are plain modules with no UI or database inside. They are unit tested on their own, and the screens only call them."
+        },
+        {
+          title: "The server decides, not the screen",
+          body: "Role permissions (Admin, Front desk, Kitchen) are checked by the API, not just hidden in the menu. Online orders take their price from the database, never from the browser, and are rate-limited per IP."
+        },
+        {
+          title: "Changes leave a trail",
+          body: "Moving an order forward is one tap. Editing or cancelling one asks for a reason and a confirmation, and the order history keeps who did it and when. With personal logins, the name comes from the session and cannot be picked."
+        },
+        {
+          title: "Built for the people using it",
+          body: "Plain Portuguese, animated help on every screen, a go-live checklist that points at what is missing, a team manual, and an installable app for the kitchen phone."
+        }
+      ],
+      result: [
+        "In daily use at mfj.jm.dev.br: public menu with online ordering, and a private management area.",
+        "Order flow from Received to Delivered with time-in-stage alerts, a prefilled WhatsApp message per stage, and a monthly report with average time per stage, on-time rate and cancellations by reason.",
+        "38 unit test files for the business rules and 35 browser tests (Playwright) for the real flows, run with typecheck, lint and the production build on every pull request; deploys happen after merge.",
+        "Automatic daily backups to private storage, with a documented restore script."
+      ],
+      next: "Integrated invoicing once the tax setup is settled with the accountant, and online payment at checkout."
+    },
+    pt: {
+      summary:
+        "Uma marmitaria caseira funcionava com conversas de WhatsApp, cadernos e planilhas soltas. O MFJ ERP põe o dia numa tela só: o que produzir, o que entregar e o que falta receber, mais um cardápio em que o cliente já faz o pedido.",
+      problem: [
+        "A MFJ faz comida caseira para um condomínio e a vizinhança. Os pedidos chegavam por mensagem, o cardápio do mês era montado à mão, e ninguém sabia de relance quantas porções produzir, o que comprar ou quem já tinha pago.",
+        "As restrições eram reais: uma equipe com pouco tempo e funções diferentes, dados de clientes protegidos pela LGPD e orçamento de hospedagem perto de zero."
+      ],
+      decisions: [
+        {
+          title: "Um Worker, nenhum servidor para manter",
+          body: "Um único Cloudflare Worker entrega o cardápio público, a gestão e a API. Os dados ficam no D1 (SQLite) e os arquivos num bucket R2 privado: não há máquina para atualizar e o custo de hospedagem fica perto de zero."
+        },
+        {
+          title: "Regras de negócio em funções puras",
+          body: "Custo da ficha técnica, baixa de estoque, validade por lote, fluxo de caixa, tempo por etapa do pedido e o relatório do mês são módulos sem tela e sem banco dentro. Têm testes próprios, e as telas só os chamam."
+        },
+        {
+          title: "Quem decide é o servidor, não a tela",
+          body: "As permissões por papel (Administração, Atendimento, Cozinha) são conferidas na API, não só escondidas no menu. O pedido pelo site pega o preço do banco, nunca do navegador, e tem limite de envios por IP."
+        },
+        {
+          title: "Mudança deixa rastro",
+          body: "Avançar um pedido é um toque. Alterar ou cancelar pede motivo e confirmação, e o histórico guarda quem fez e quando. Com acesso pessoal, o nome vem da sessão e não dá para escolher outro."
+        },
+        {
+          title: "Feito para quem usa",
+          body: "Português simples, ajuda animada em cada tela, um checklist de “antes de usar” que aponta o que falta, manual da equipe e app instalável no celular da cozinha."
+        }
+      ],
+      result: [
+        "Em uso diário em mfj.jm.dev.br: cardápio público com pedido pelo site e uma área de gestão privada.",
+        "Fluxo de pedidos do Recebido ao Entregue com alerta de tempo por etapa, mensagem pronta no WhatsApp a cada etapa e relatório do mês com tempo médio por etapa, entregas no horário e cancelamentos por motivo.",
+        "38 arquivos de testes unitários das regras de negócio e 35 testes de navegador (Playwright) dos fluxos reais, rodando com typecheck, lint e build de produção em todo pull request; o deploy acontece depois do merge.",
+        "Backup automático diário em armazenamento privado, com script de restauração documentado."
+      ],
+      next: "Emissão de nota fiscal integrada, depois de definido o enquadramento com o contador, e pagamento online no pedido pelo site."
+    }
+  },
+
   "arriba-jump": {
     en: {
       summary:
