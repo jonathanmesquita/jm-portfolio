@@ -30,6 +30,12 @@ the source repository, how the media is made and the encoding window.
   recorded site.
 - **Vite apps** — a title whose `titles.json` entry declares `build` and `"serve": "dist"` is
   built and served from its `dist/` on a second port. No current title needs it.
+- **MFJ Marmitaria ERP** — private repository with a login-only management area, so it is not in
+  `titles.json` and the weekly refresh skips it. Poster and preview come from the demo recorded by
+  the ERP's own script (`aplicacao/e2e/gravar-portfolio.spec.ts` in `mfj-marmitaria`), which seeds a
+  local test database with fictitious team, customers and orders. Poster: a 16:9 crop of the order
+  flow screen at 640×360; preview: 8 s of the demo, 640×360, 24 fps. Re-record by hand when the ERP
+  changes.
 - **Nutri JM** — locked (in progress), no media yet; the card renders a typographic placeholder.
 
 ## When media is refreshed

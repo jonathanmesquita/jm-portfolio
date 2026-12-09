@@ -33,20 +33,20 @@ Projects are presented like a streaming catalog:
 - **Details dialog** with a looping preview, highlights, stack, live and code links, and
   "More like this". Every title has a shareable link: `jm.dev.br/#work/<slug>`.
 
-11 titles, declared once in `src/data/projects.js`. Posters and previews are recorded from the
+12 titles, declared once in `src/data/projects.js`. Posters and previews are recorded from the
 real projects — see [docs/catalog-media.md](docs/catalog-media.md). Videos load only when a
 preview starts, and nothing autoplays with reduced motion or Save-Data.
 
 Catalog order follows my project priorities: "Top picks" holds the flagship (Arriba Platform), the
-finished small product (Focus JM) and the two strongest Arriba tools as evidence; games and
-side projects stay in "More projects". A title lives in one row, except CNAB 400 and SQL
-Playground, which also sit in "Inside Arriba Platform" on purpose.
+client ERP in production (MFJ Marmitaria), the finished small product (Focus JM) and CNAB 400 as evidence; games and
+side projects stay in "More projects". A title lives in one row, except CNAB 400, which also sits in "Inside Arriba Platform" on purpose.
 
 Highlights:
 
 | Title | What it is | Link |
 |---|---|---|
 | Arriba Platform | Browser-based technical tools: CNAB 400, CSV, SQL sandbox, editor, AI chat | `arriba.jm.dev.br` |
+| MFJ Marmitaria ERP | Client work: digital menu with online ordering and an operations ERP (code private, fictitious data in the media) | `mfj.jm.dev.br` |
 | Arriba Jump | Pixel-art runner across São Paulo, plain JavaScript | `arriba-jump.jm.dev.br` |
 | Focus JM | Small Pomodoro timer, works inside Notion as an embed | `focus.jm.dev.br` |
 
@@ -58,7 +58,7 @@ Every title also has its own static page, generated at build time from the same 
 - `jm.dev.br/work/<slug>/` in English and `jm.dev.br/pt/work/<slug>/` in Portuguese;
 - its own 1200×630 social image (`public/og`, `npm run og`), canonical and hreflang, so a
   link shared on LinkedIn shows that project;
-- for Arriba Platform and Arriba Jump, a case study — problem, key decisions, result,
+- for Arriba Platform, MFJ Marmitaria ERP and Arriba Jump, a case study — problem, key decisions, result,
   what's next — in `src/data/case-studies.js`, with facts counted from each repository.
 
 ## Languages
@@ -234,6 +234,9 @@ jm-portfolio/
   About, with a link to Play; the headline role is now **Software Developer** (title, metadata,
   schema, hero and the home social image); the Arriba case study states what "17 tools" counts.
   No version bump yet.
+- **Unreleased** (branch `claude/mfj-erp-case`) — MFJ Marmitaria ERP added as client work: catalog
+  title in "Top picks", case study in EN and PT, poster, preview and social images. Media comes from
+  the ERP's own test environment with fictitious data; the code stays private.
 
 ## Roadmap
 
@@ -245,7 +248,7 @@ Open items, in order:
   (change `status` to `"live"` and add its links and media; see
   [docs/catalog-media.md](docs/catalog-media.md)).
 - [ ] **Short case study for Focus JM**, the small, finished product.
-- [ ] Client Work / Business Case, only after a client site is published and the client agrees.
+- [x] Client Work / Business Case: MFJ Marmitaria ERP (`/work/mfj-erp/`), with fictitious data and no code link.
 
 A dedicated Lab section is intentionally postponed until there are experiments strong enough to support the professional portfolio.
 

@@ -16,6 +16,17 @@ export const projectsPt = {
       "Contraste WCAG conferido nos dois temas em todo pull request"
     ]
   },
+  "mfj-erp": {
+    category: "Projeto para cliente · ERP",
+    description:
+      "Sistema de operação para uma marmitaria caseira: cardápio digital público com pedido pelo site e um ERP privado para o fluxo de pedidos, fichas técnicas e estoque, financeiro e etiquetas. Em uso diário pela equipe; o código é privado e as imagens usam dados fictícios.",
+    highlights: [
+      "Fluxo de pedidos do Recebido ao Entregue, com alerta de tempo por etapa e mensagem pronta no WhatsApp para avisar o cliente",
+      "Custo por ficha técnica com baixa automática de estoque, validade por lote e lista de compras única",
+      "Acesso por pessoa com papéis conferidos na API e backup automático diário",
+      "Um único Cloudflare Worker entrega site e API; dados no D1, arquivos no R2"
+    ]
+  },
   "arriba-jump": {
     category: "Jogo de navegador",
     description:
