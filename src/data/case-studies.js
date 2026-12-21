@@ -236,5 +236,58 @@ export const caseStudies = {
       ],
       next: "Um placar online pela Arriba API e testes automatizados das regras de colisão e pontuação."
     }
+  },
+
+  "nutri-jm": {
+    "en": {
+      "summary": "Nutri JM is an offline-first nutrition journal. It brings meal planning, macro tracking and a shopping list into one installable app, without an account or a server receiving those records.",
+      "problem": [
+        "I wanted to log meals and consult a Brazilian food database on my phone, even with a spotty connection. Spreadsheets made it hard to keep portions, totals and shopping lists in sync."
+      ],
+      "decisions": [
+        {
+          "title": "Keep the journal on the device",
+          "body": "Records are stored in the browser. A service worker caches the app after the first visit. The app does not encrypt its local storage or backups, so the export should be treated as a private file."
+        },
+        {
+          "title": "Separate the math from the screens",
+          "body": "Calculations and validation are plain JavaScript modules that can be tested without a browser. Food search uses the Brazilian TACO table and leaves missing values unknown rather than guessing."
+        },
+        {
+          "title": "Validate before restoring",
+          "body": "A JSON backup is checked before it replaces local records. Automated browser tests cover narrow viewports, accessibility checks and loading offline."
+        }
+      ],
+      "result": [
+        "An installable web app built with HTML, CSS and JavaScript, without a runtime framework.",
+        "Meal planning, food search, daily macro totals, body measurements and a shopping list available together."
+      ],
+      "next": "Keep testing backup export and restore across browsers with fictitious data."
+    },
+    "pt": {
+      "summary": "O Nutri JM reúne planejamento de refeições, acompanhamento de macros e lista de compras em um app instalável que funciona offline, sem conta e sem enviar esses registros a um servidor.",
+      "problem": [
+        "Eu queria registrar refeições e consultar uma tabela brasileira de alimentos pelo celular, mesmo com uma conexão instável. Na planilha, porções, totais e lista de compras ficavam separados."
+      ],
+      "decisions": [
+        {
+          "title": "Manter o diário no aparelho",
+          "body": "Os registros ficam no navegador. Um service worker guarda os arquivos do app após o primeiro acesso. O app não criptografa o armazenamento local nem os backups, então a exportação deve ser tratada como um arquivo privado."
+        },
+        {
+          "title": "Separar os cálculos das telas",
+          "body": "Os cálculos e a validação ficam em módulos JavaScript que podem ser testados sem navegador. A busca usa a tabela brasileira TACO e não inventa valores nutricionais ausentes."
+        },
+        {
+          "title": "Validar antes de restaurar",
+          "body": "O backup em JSON é conferido antes de substituir os registros locais. Testes automatizados no navegador verificam telas estreitas, acessibilidade e abertura offline."
+        }
+      ],
+      "result": [
+        "App web instalável, feito com HTML, CSS e JavaScript, sem framework em execução.",
+        "Planejamento de refeições, busca de alimentos, totais de macros, medidas corporais e lista de compras no mesmo lugar."
+      ],
+      "next": "Continuar testando a exportação e a restauração de backups entre navegadores com dados fictícios."
+    }
   }
 };
