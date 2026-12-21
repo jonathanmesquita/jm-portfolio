@@ -215,7 +215,7 @@ export const projects = [
     title: "Nutri JM",
     category: "Health / PWA",
     year: "2026",
-    status: "building",
+    status: "live",
     genres: ["web", "tool"],
     description:
       "A nutrition planner that works offline: daily energy needs, a calorie target and macro goals from your own profile, with meals, a food database from the Brazilian TACO table, body measurements, a shopping list and JSON backup. No login — data stays on the device.",
@@ -224,8 +224,8 @@ export const projects = [
       "Installable PWA with a strict Content Security Policy and no dependencies"
     ],
     stack: ["HTML", "CSS", "JavaScript", "PWA", "localStorage"],
-    links: { live: null, code: null },
-    media: null
+    links: { live: "https://nutri.jm.dev.br", code: `${GITHUB}/nutri-jm` },
+    media: { poster: "nutri-jm", video: "nutri-jm" }
   }
 ];
 

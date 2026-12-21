@@ -36,7 +36,7 @@ the source repository, how the media is made and the encoding window.
   local test database with fictitious team, customers and orders. Poster: a 16:9 crop of the order
   flow screen at 640×360; preview: 8 s of the demo, 640×360, 24 fps. Re-record by hand when the ERP
   changes.
-- **Nutri JM** — locked (in progress), no media yet; the card renders a typographic placeholder.
+- **Nutri JM** — 640×360 poster and seven-second preview from the app’s built-in fictitious profile and sample day. The preview shows Hoje, Dieta and Alimentos. The media is refreshed manually.
 
 ## When media is refreshed
 
