@@ -111,6 +111,7 @@ export const UI = {
   en: {
     featured: "Featured project",
     openLive: "Open live",
+    openPublicMenu: "View public menu",
     moreInfo: "More info & preview",
     viewCode: "View code",
     caseStudy: "Read the case study",
@@ -142,6 +143,7 @@ export const UI = {
   pt: {
     featured: "Projeto em destaque",
     openLive: "Abrir no ar",
+    openPublicMenu: "Ver cardápio público",
     moreInfo: "Mais informações e prévia",
     viewCode: "Ver código",
     caseStudy: "Ler o estudo de caso",

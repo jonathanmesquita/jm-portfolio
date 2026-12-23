@@ -51,7 +51,7 @@ export const projects = [
       "One Cloudflare Worker serves site and API; data in D1, files in R2"
     ],
     stack: ["React", "TypeScript", "Cloudflare Workers", "D1 / SQLite", "Playwright"],
-    links: { live: "https://mfj.jm.dev.br", code: null },
+    links: { live: "https://mfj.jm.dev.br", liveLabelKey: "openPublicMenu", code: null },
     media: { poster: "mfj-erp", video: "mfj-erp" }
   },
   {
@@ -237,7 +237,7 @@ export const catalogRows = [
     id: "top",
     title: "Top picks",
     ranked: true,
-    items: ["arriba", "mfj-erp", "focus-jm", "cnab-400"]
+    items: ["arriba", "mfj-erp", "nutri-jm"]
   },
   {
     id: "arriba-tools",
@@ -247,7 +247,7 @@ export const catalogRows = [
   {
     id: "more",
     title: "More projects",
-    items: ["nutri-jm", "arriba-jump"]
+    items: ["focus-jm", "arriba-jump"]
   }
 ];
 

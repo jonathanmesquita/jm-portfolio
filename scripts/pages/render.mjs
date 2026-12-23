@@ -119,7 +119,7 @@ export function renderPage(project, lang) {
   const actions = locked
     ? `<p class="dialog-note">${LOCK_SVG}${esc(ui.lockedNote)}</p>`
     : [
-        project.links.live ? externalButton(project.links.live, ui.openLive, "button-light", lang, "live", project.slug) : "",
+        project.links.live ? externalButton(project.links.live, ui[project.links.liveLabelKey] ?? ui.openLive, "button-light", lang, "live", project.slug) : "",
         project.links.code ? externalButton(project.links.code, ui.viewCode, "button-ghost", lang, "code", project.slug) : ""
       ].join("");
 

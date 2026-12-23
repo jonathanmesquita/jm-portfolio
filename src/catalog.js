@@ -350,7 +350,7 @@ function billboard(project, openDetails) {
                 onclick: () => track("Outbound", { slug: project.slug, kind: "live" })
               },
               h("span", { "aria-hidden": "true" }, "▶"),
-              ui().openLive,
+              ui()[project.links.liveLabelKey] ?? ui().openLive,
               h("span", { class: "visually-hidden" }, ui().newTab)
             )
           : null,
@@ -454,7 +454,7 @@ function fillDialog(dialog, project, openDetails) {
   const actions = locked
     ? []
     : [
-        project.links.live ? externalLink(project.links.live, ui().openLive, "button-light", outbound("live")) : null,
+        project.links.live ? externalLink(project.links.live, ui()[project.links.liveLabelKey] ?? ui().openLive, "button-light", outbound("live")) : null,
         project.links.code ? externalLink(project.links.code, ui().viewCode, "button-ghost", outbound("code")) : null
       ].filter(Boolean);
 
