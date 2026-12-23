@@ -99,6 +99,31 @@ test("home renders every row and title without errors", async () => {
   await close();
 });
 
+test("Portuguese home highlights three cases and links MFJ to its public menu", async () => {
+  const { page, errors, close } = await open("/?lang=pt", { viewport: { width: 390, height: 844 } });
+  const slugs = (row) => page.locator(`[data-row="${row}"] .title-card`).evaluateAll((cards) => cards.map((card) => card.dataset.slug));
+  assert.equal(await page.locator("html").getAttribute("lang"), "pt-BR");
+  assert.deepEqual(await slugs("top"), ["arriba", "mfj-erp", "nutri-jm"]);
+  assert.deepEqual(await slugs("more"), ["focus-jm", "arriba-jump"]);
+  assert.equal(await page.locator('.title-card[data-slug="cnab-400"]').count(), 1);
+  await page.locator('[data-row="top"] .title-card[data-slug="mfj-erp"]').click();
+  const menu = page.getByRole("link", { name: /ver cardápio público/i });
+  assert.ok(await menu.isVisible());
+  assert.equal(await menu.getAttribute("href"), "https://mfj.jm.dev.br");
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test("MFJ case links to the public menu with a localized label", async () => {
+  for (const [url, label] of [["/pt/work/mfj-erp/", /ver cardápio público/i], ["/work/mfj-erp/", /view public menu/i]]) {
+    const { page, close } = await open(url);
+    const menu = page.getByRole("link", { name: label });
+    assert.ok(await menu.isVisible());
+    assert.equal(await menu.getAttribute("href"), "https://mfj.jm.dev.br");
+    await close();
+  }
+});
+
 test("hovering a live title plays its preview; locked titles have none", async () => {
   const { page, close } = await open("/");
 

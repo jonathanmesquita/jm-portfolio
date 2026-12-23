@@ -27,7 +27,7 @@ Projects are presented like a streaming catalog:
 - **Genre filters** — All, Live now, Tools, Games, Data, Unlocks soon.
 - **Rows** that scroll sideways: Top picks, Inside Arriba Platform, More projects.
 - **Title cards** that play a silent preview on hover or keyboard focus.
-- **Locked titles** — projects still being built (Nutri JM right now) show a blurred
+- **Locked titles** — projects still being built show a blurred
   poster with a padlock and "Unlocks soon": no preview, no links. Changing `status` from
   `"building"` to `"live"` in `src/data/projects.js` unlocks them.
 - **Details dialog** with a looping preview, highlights, stack, live and code links, and
@@ -38,8 +38,7 @@ real projects — see [docs/catalog-media.md](docs/catalog-media.md). Videos loa
 preview starts, and nothing autoplays with reduced motion or Save-Data.
 
 Catalog order follows my project priorities: "Top picks" holds the flagship (Arriba Platform), the
-client ERP in production (MFJ Marmitaria), the finished small product (Focus JM) and CNAB 400 as evidence; games and
-side projects stay in "More projects". A title lives in one row, except CNAB 400, which also sits in "Inside Arriba Platform" on purpose.
+client ERP in production (MFJ Marmitaria) and the released offline app (Nutri JM). Focus JM and Arriba Jump stay in "More projects"; CNAB 400 stays in "Inside Arriba Platform".
 
 Highlights:
 
