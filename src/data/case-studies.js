@@ -17,8 +17,8 @@ export const caseStudies = {
       ],
       decisions: [
         {
-          title: "Everything runs in the browser",
-          body: "Files are parsed client-side. Nothing is uploaded, so there is no server to secure, no data to leak and no hosting cost — the privacy argument and the cost argument point the same way."
+          title: "File processing stays in the browser",
+          body: "The file validators parse CNAB and CSV locally, without uploading them to a server. Features that need external services, such as DNS lookups or AI, have a separate workflow."
         },
         {
           title: "No framework, no build step",
@@ -38,8 +38,8 @@ export const caseStudies = {
         }
       ],
       result: [
-        "17 browser tools open to every visitor, across files, data, code, SQL and networking, live at arriba.jm.dev.br.",
-        "159 automated tests for the parsers and engines, plus the contrast check, run on every pull request.",
+        "Public tools for CNAB 240/400, CSV, SQL, test data, web editing, SOAP simulation and networking, live at arriba.jm.dev.br.",
+        "339 automated logic tests passed on December 22, 2026, alongside a successful contrast check.",
         "16 architecture decisions written down as ADRs, each with the alternative that was rejected.",
         "A private Node.js API for the few features that need a server, behind HttpOnly cookie login — no secret in the public site."
       ],
@@ -54,8 +54,8 @@ export const caseStudies = {
       ],
       decisions: [
         {
-          title: "Tudo roda no navegador",
-          body: "O arquivo é processado no próprio navegador. Nada é enviado, então não há servidor para proteger, dado para vazar nem custo de hospedagem — o argumento de privacidade e o de custo apontam para o mesmo lado."
+          title: "O processamento de arquivos fica no navegador",
+          body: "Os validadores processam CNAB e CSV localmente, sem enviar os arquivos a um servidor. Funcionalidades que dependem de serviços externos, como consultas DNS ou IA, têm um fluxo separado."
         },
         {
           title: "Sem framework e sem build",
@@ -75,8 +75,8 @@ export const caseStudies = {
         }
       ],
       result: [
-        "17 ferramentas no navegador, abertas a qualquer visitante, de arquivos, dados, código, SQL e rede, no ar em arriba.jm.dev.br.",
-        "159 testes automatizados dos parsers e motores, mais a conferência de contraste, rodando em todo pull request.",
+        "Ferramentas públicas de CNAB 240/400, CSV, SQL, massa de testes, edição web, simulação SOAP e rede, no ar em arriba.jm.dev.br.",
+        "339 testes automatizados de lógica passaram em 22/12/2026, além da conferência de contraste.",
         "16 decisões de arquitetura registradas como ADRs, cada uma com a alternativa que foi rejeitada.",
         "Uma API privada em Node.js para o pouco que precisa de servidor, com login por cookie HttpOnly — nenhum segredo no site público."
       ],
@@ -117,7 +117,7 @@ export const caseStudies = {
       result: [
         "In daily use at mfj.jm.dev.br: public menu with online ordering, and a private management area.",
         "Order flow from Received to Delivered with time-in-stage alerts, a prefilled WhatsApp message per stage, and a monthly report with average time per stage, on-time rate and cancellations by reason.",
-        "38 unit test files for the business rules and 35 browser tests (Playwright) for the real flows, run with typecheck, lint and the production build on every pull request; deploys happen after merge.",
+        "Automated business-rule checks passed; the browser suite (Playwright) reported 40 passed and 27 skipped on December 15, 2026. The CI also checks types, lint and the production build.",
         "Automatic daily backups to private storage, with a documented restore script."
       ],
       next: "Integrated invoicing once the tax setup is settled with the accountant, and online payment at checkout."
@@ -154,7 +154,7 @@ export const caseStudies = {
       result: [
         "Em uso diário em mfj.jm.dev.br: cardápio público com pedido pelo site e uma área de gestão privada.",
         "Fluxo de pedidos do Recebido ao Entregue com alerta de tempo por etapa, mensagem pronta no WhatsApp a cada etapa e relatório do mês com tempo médio por etapa, entregas no horário e cancelamentos por motivo.",
-        "38 arquivos de testes unitários das regras de negócio e 35 testes de navegador (Playwright) dos fluxos reais, rodando com typecheck, lint e build de produção em todo pull request; o deploy acontece depois do merge.",
+        "Os testes automatizados das regras de negócio passaram; a suíte de navegador (Playwright) registrou 40 aprovados e 27 não executados em 15/12/2026. O CI também verifica tipos, lint e build de produção.",
         "Backup automático diário em armazenamento privado, com script de restauração documentado."
       ],
       next: "Emissão de nota fiscal integrada, depois de definido o enquadramento com o contador, e pagamento online no pedido pelo site."
@@ -259,7 +259,7 @@ export const caseStudies = {
         }
       ],
       "result": [
-        "An installable web app built with HTML, CSS and JavaScript, without a runtime framework.",
+        "An installable web app built with HTML, CSS and JavaScript, without a runtime framework. Version 1.0.0 is published on GitHub; 96 automated logic tests passed and offline reopening was verified on Chromium and an iPhone.",
         "Meal planning, food search, daily macro totals, body measurements and a shopping list available together."
       ],
       "next": "Keep testing backup export and restore across browsers with fictitious data."
@@ -284,7 +284,7 @@ export const caseStudies = {
         }
       ],
       "result": [
-        "App web instalável, feito com HTML, CSS e JavaScript, sem framework em execução.",
+        "App web instalável, feito com HTML, CSS e JavaScript, sem framework em execução. A versão 1.0.0 foi publicada no GitHub; 96 testes automatizados de lógica passaram e a reabertura offline foi validada no Chromium e no iPhone.",
         "Planejamento de refeições, busca de alimentos, totais de macros, medidas corporais e lista de compras no mesmo lugar."
       ],
       "next": "Continuar testando a exportação e a restauração de backups entre navegadores com dados fictícios."
