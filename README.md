@@ -2,9 +2,9 @@
 
 Professional developer portfolio for **Jonathan Mesquita**, focused on software development, technical experience and practical projects.
 
-Current version: **v1.3.0**
+Current package version: **v1.3.0** (unreleased improvements on `main`)
 
-Last update: **2026.11.21**
+Last documentation update: **2026-12-24**
 
 ## Objective
 
@@ -48,6 +48,7 @@ Highlights:
 | MFJ Marmitaria ERP | Client work: digital menu with online ordering and an operations ERP (code private, fictitious data in the media) | `mfj.jm.dev.br` |
 | Arriba Jump | Pixel-art runner across São Paulo, plain JavaScript | `arriba-jump.jm.dev.br` |
 | Focus JM | Small Pomodoro timer, works inside Notion as an embed | `focus.jm.dev.br` |
+| Nutri JM | Installable, offline-first nutrition journal with local data and JSON backups | `nutri.jm.dev.br` |
 
 ## Project pages and case studies
 
@@ -57,8 +58,8 @@ Every title also has its own static page, generated at build time from the same 
 - `jm.dev.br/work/<slug>/` in English and `jm.dev.br/pt/work/<slug>/` in Portuguese;
 - its own 1200×630 social image (`public/og`, `npm run og`), canonical and hreflang, so a
   link shared on LinkedIn shows that project;
-- for Arriba Platform, MFJ Marmitaria ERP and Arriba Jump, a case study — problem, key decisions, result,
-  what's next — in `src/data/case-studies.js`, with facts counted from each repository.
+- for Arriba Platform, MFJ Marmitaria ERP, Nutri JM, Focus JM and Arriba Jump, a case study —
+  problem, key decisions, result, what's next — in `src/data/case-studies.js`, with facts checked against each repository.
 
 ## Languages
 
@@ -227,35 +228,30 @@ jm-portfolio/
 - `v1.2.0` — Case studies, project pages with social images, Portuguese version, analytics,
   end-to-end tests in CI, automatic media refresh, CSV Reader
 - `v1.3.0` — Focus JM released; leaner catalog after removing deleted study repositories
-- **Unreleased** (branch `claude/portfolio-revision-10pho1`) — content checked against the
-  repositories (159 tests, five CNAB 400 layouts plus CNAB 240, Nutri JM text); Focus JM in
-  "Top picks" and Arriba Jump out of it; a one-line note on pixel art and game development in
-  About, with a link to Play; the headline role is now **Software Developer** (title, metadata,
-  schema, hero and the home social image); the Arriba case study states what "17 tools" counts.
-  No version bump yet.
-- **Unreleased** (branch `claude/mfj-erp-case`) — MFJ Marmitaria ERP added as client work: catalog
-  title in "Top picks", case study in EN and PT, poster, preview and social images. Media comes from
-  the ERP's own test environment with fictitious data; the code stays private.
+- **Unreleased changes on main** — portfolio positioning and navigation refined; MFJ Marmitaria ERP and
+  Nutri JM added as live case studies; Arriba, MFJ and Nutri JM case-study evidence checked and updated;
+  Focus JM receives a bilingual case study, including the timer's deadline-based architecture and its
+  12 unit tests. The three featured projects remain Arriba Platform, MFJ ERP and Nutri JM.
+  Package version remains v1.3.0 until a release is verified.
 
 ## Roadmap
 
 Post-v1 improvements will focus on stronger case studies, production-ready projects and measured improvements to the portfolio experience.
 
-Open items, in order:
+Release checklist:
 
-- [ ] **Unlock Nutri JM** only after it is tagged `v1.0.0` and checked in production
-  (change `status` to `"live"` and add its links and media; see
-  [docs/catalog-media.md](docs/catalog-media.md)).
-- [ ] **Short case study for Focus JM**, the small, finished product.
 - [x] Client Work / Business Case: MFJ Marmitaria ERP (`/work/mfj-erp/`), with fictitious data and no code link.
+- [x] Nutri JM: v1.0.0 published, live catalog entry and bilingual case study (`/work/nutri-jm/`).
+- [x] Focus JM: bilingual case study for the small, released product (`/work/focus-jm/`).
+- [ ] Prepare the next portfolio release after CI passes and the production case pages are checked.
 
 A dedicated Lab section is intentionally postponed until there are experiments strong enough to support the professional portfolio.
 
 ## Status
 
-🟢 Live in production — **v1.3.0**
+Production site: [jm.dev.br](https://jm.dev.br). Package version: **v1.3.0**; `main` includes unreleased improvements.
 
-Local production build passed. Lighthouse mobile: Performance 95, Accessibility 100, Best Practices 100, SEO 100. axe reported zero violations on mobile and desktop; npm audit reported zero vulnerabilities.
+The preceding CI run on `main` passed on December 23, 2026 ([run](https://github.com/jonathanmesquita/jm-portfolio/actions/runs/51436690255)). Historical Lighthouse and accessibility scores are recorded in the QA reports rather than presented as current measurements.
 
 See the QA reports: [v1.2.0](docs/QA-v1.2.0.md), [v1.1.0](docs/QA-v1.1.0.md), [v0.8.0](docs/QA-v0.8.0.md) for evidence, limitations and preview checks.
 

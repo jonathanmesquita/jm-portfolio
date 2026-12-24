@@ -289,5 +289,58 @@ export const caseStudies = {
       ],
       "next": "Continuar testando a exportação e a restauração de backups entre navegadores com dados fictícios."
     }
+  },
+
+  "focus-jm": {
+    "en": {
+      "summary": "Focus JM is a deliberately small Pomodoro timer built to work in a browser tab or as a Notion embed. Its main engineering challenge is keeping the clock correct when the browser slows down background timers.",
+      "problem": [
+        "A focus timer needs to count elapsed time reliably, including when the user switches tabs or opens it inside a Notion page. Simply subtracting one second on every callback would let those delays accumulate."
+      ],
+      "decisions": [
+        {
+          "title": "Use a deadline, not a tick counter",
+          "body": "The timer stores the timestamp at which the current phase ends, then calculates the time remaining from the clock. Missed phase transitions are processed against their original deadlines when the tab becomes active again."
+        },
+        {
+          "title": "Separate time logic from the interface",
+          "body": "The timer is a pure JavaScript module with an injected current timestamp. The UI handles controls, announcements and storage; the logic can be tested without a browser or a real 25-minute wait."
+        },
+        {
+          "title": "Keep the embed small and private",
+          "body": "No login, backend or runtime dependencies. The daily completion count uses localStorage, with a fallback if storage is unavailable. The content security policy restricts resources to the same site while intentionally allowing framing for Notion."
+        }
+      ],
+      "result": [
+        "The v1.0.0 release includes automatic 25-minute focus and 5-minute break phases, start, pause, reset and a daily completion count.",
+        "12 automated unit tests cover elapsed time, pause and resume, phase transitions, recovery from an hour in a background tab, formatting and daily counter validation."
+      ],
+      "next": "Keep the fixed 25/5 scope until real use identifies a worthwhile improvement; verify the Notion embed and keyboard interaction when browsers change."
+    },
+    "pt": {
+      "summary": "O Focus JM é um timer Pomodoro propositalmente pequeno, feito para rodar numa aba do navegador ou incorporado ao Notion. O principal desafio técnico é manter a contagem correta quando o navegador desacelera os timers em segundo plano.",
+      "problem": [
+        "Um timer de foco precisa contar o tempo decorrido com precisão, inclusive quando a pessoa muda de aba ou abre o app dentro de uma página do Notion. Apenas descontar um segundo a cada chamada faria os atrasos se acumularem."
+      ],
+      "decisions": [
+        {
+          "title": "Usar a hora final, não contar tiques",
+          "body": "O timer guarda a hora em que a fase atual termina e calcula o restante a partir do relógio. As transições perdidas são processadas com base nas horas finais originais quando a aba volta a ficar ativa."
+        },
+        {
+          "title": "Separar a lógica de tempo da interface",
+          "body": "A regra do timer fica num módulo JavaScript puro que recebe a hora atual como parâmetro. A interface cuida dos controles, avisos e armazenamento; a lógica pode ser testada sem navegador e sem esperar 25 minutos."
+        },
+        {
+          "title": "Manter o embed pequeno e privado",
+          "body": "Sem login, backend ou dependências de execução. O contador diário usa localStorage e o timer continua funcionando se o armazenamento estiver indisponível. A política de segurança restringe recursos à própria origem e permite o enquadramento propositalmente para o Notion."
+        }
+      ],
+      "result": [
+        "A versão v1.0.0 inclui fases automáticas de 25 minutos de foco e 5 de pausa, início, pausa, reinício e contador diário de ciclos concluídos.",
+        "12 testes unitários automatizados cobrem tempo decorrido, pausa e retomada, transições de fase, recuperação de uma hora em segundo plano, formatação e validação do contador diário."
+      ],
+      "next": "Manter o escopo fixo de 25/5 até que o uso real justifique uma melhoria; verificar o embed do Notion e a navegação por teclado conforme os navegadores evoluem."
+    }
   }
 };
