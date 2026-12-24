@@ -124,6 +124,29 @@ test("MFJ case links to the public menu with a localized label", async () => {
   }
 });
 
+test("Focus JM has a complete bilingual case study with live and source links", async () => {
+  for (const [url, language, title] of [
+    ["/work/focus-jm/", "en", "Focus JM — Case study | Jonathan Mesquita"],
+    ["/pt/work/focus-jm/", "pt-BR", "Focus JM — Estudo de caso | Jonathan Mesquita"]
+  ]) {
+    const { page, errors, close } = await open(url, { viewport: { width: 375, height: 812 } });
+    try {
+      assert.equal(await page.title(), title);
+      assert.equal(await page.locator("html").getAttribute("lang"), language);
+      for (const section of ["problem", "decisions", "result", "next"]) {
+        assert.ok(await page.locator(`#${section}`).isVisible(), `${url} — ${section}`);
+      }
+      assert.equal(await page.locator(".case-decisions li").count(), 3);
+      assert.match(await page.locator("#result + .case-results").textContent(), /12/);
+      assert.equal(await page.locator('a[data-outbound="live"]').getAttribute("href"), "https://focus.jm.dev.br");
+      assert.equal(await page.locator('a[data-outbound="code"]').getAttribute("href"), "https://github.com/jonathanmesquita/focus-jm");
+      assert.deepEqual(errors, [], url);
+    } finally {
+      await close();
+    }
+  }
+});
+
 test("hovering a live title plays its preview; locked titles have none", async () => {
   const { page, close } = await open("/");
 
